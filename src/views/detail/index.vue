@@ -1,7 +1,7 @@
 <script setup>
 
 import { onMounted, ref } from 'vue'
-import {useRoute} from 'vue-router'
+import {useRoute, onBeforeRouteUpdate} from 'vue-router'
 import { getDetailAPI, getRelatedBooksAPI } from '@/apis/detail.js'
 import { useCartStore } from '@/stores/cartStore';
 import { useUserStore } from '@/stores/user';
@@ -18,7 +18,7 @@ const relatedBooks = ref([])
 const getDetailInfo = async (id) => {
     const res = await getDetailAPI(id)
     detailInfo.value = res.result
-    imageList.value.push(detailInfo.value.image)
+    imageList.value = [detailInfo.value.image]
     console.log(detailInfo.value)
     
     if (detailInfo.value.id) {
@@ -36,9 +36,12 @@ const getRelatedBooks = async (id, type, press) => {
   }
 }
 
+onBeforeRouteUpdate((to) => {
+  getDetailInfo(to.params.id)
+})
+
 onMounted(() => {
   getDetailInfo(route.params.id)
-
 })
 
 const count = ref(1)

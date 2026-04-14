@@ -118,9 +118,16 @@ watch(() => categoryStore.categoryList, () => {
 onMounted(() => {
   loadHistory()
   categoryStore.getCategory()
-  nextTick(() => {
-    updateArrowVisibility()
-  })
+  
+  const checkScroll = () => {
+    nextTick(() => {
+      updateArrowVisibility()
+    })
+  }
+  
+  setTimeout(checkScroll, 100)
+  setTimeout(checkScroll, 300)
+  setTimeout(checkScroll, 500)
   
   window.addEventListener('resize', updateArrowVisibility)
 })
@@ -203,6 +210,7 @@ onMounted(() => {
   .container {
     display: flex;
     align-items: center;
+    min-width: 0;
   }
 
   .logo {
@@ -224,6 +232,7 @@ onMounted(() => {
     position: relative;
     flex: 1;
     min-width: 0;
+    overflow: hidden;
   }
 
   .nav-arrow {
@@ -271,6 +280,7 @@ onMounted(() => {
     overflow-y: hidden;
     scroll-behavior: smooth;
     padding: 0 35px;
+    min-width: 0;
 
     &::-webkit-scrollbar {
       display: none;
@@ -286,6 +296,7 @@ onMounted(() => {
     position: relative;
     z-index: 998;
     min-width: max-content;
+    width: max-content;
 
     li {
       margin-right: 5px;

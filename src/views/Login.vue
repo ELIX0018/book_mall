@@ -134,7 +134,7 @@ function getCookie() {
     username: username === undefined ? loginForm.value.username : username,
     password: password === undefined ? loginForm.value.password : decrypt(password),
   };
-  rememberMe.value =  rememberMe === undefined ? false : Boolean(rememberMe)
+  rememberMe.value =  rememberMe.value === undefined ? false : Boolean(rememberMe)
 
 
 }

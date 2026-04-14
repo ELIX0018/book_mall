@@ -207,7 +207,7 @@ Mock.mock(RegExp("/home/relatedBooks?" + ".*"),'get', (options)=>{
   
   const shuffled = relatedBooks.sort(() => Math.random() - 0.5)
   
-  const result = shuffled.slice(0, 6)
+  const result = shuffled.slice(0, 5)
   
   return {
     "code": "200",

@@ -1,6 +1,6 @@
 <script setup>
 import HeardCart from './HeardCart.vue';
-import { ref, onMounted } from 'vue';
+import { ref, onMounted, watch, nextTick } from 'vue';
 import { useCategoryStore } from '@/stores/category';
 import { useUserStore } from '@/stores/user';
 import { useRouter } from 'vue-router'
@@ -60,7 +60,7 @@ const addToHistory = (keyword) => {
 const handleSearch = () => {
   if (searchQuery.value) {
     addToHistory(searchQuery.value)
-    router.push(`/search/${searchQuery.value}`)
+    router.push(`/search/${encodeURIComponent(searchQuery.value)}`)
   } else {
     searchQuery.value = ''
     router.push('/')
@@ -71,7 +71,7 @@ const handleSearch = () => {
 const handleHistoryClick = (keyword) => {
   searchQuery.value = keyword
   addToHistory(keyword)
-  router.push(`/search/${keyword}`)
+  router.push(`/search/${encodeURIComponent(keyword)}`)
   showHistory.value = false
 }
 
@@ -88,7 +88,7 @@ const handleFocus = () => {
 const handleBlur = () => {
   setTimeout(() => {
     showHistory.value = false
-  }, 200)
+  }, 300)
 }
 
 const updateArrowVisibility = () => {
@@ -109,9 +109,20 @@ const scrollNav = (direction) => {
   }
 }
 
+watch(() => categoryStore.categoryList, () => {
+  nextTick(() => {
+    updateArrowVisibility()
+  })
+}, { deep: true })
+
 onMounted(() => {
   loadHistory()
-  updateArrowVisibility()
+  categoryStore.getCategory()
+  nextTick(() => {
+    updateArrowVisibility()
+  })
+  
+  window.addEventListener('resize', updateArrowVisibility)
 })
 </script>
 
@@ -164,14 +175,14 @@ onMounted(() => {
         <div class="search-history" v-if="showHistory && searchHistory.length > 0">
           <div class="history-header">
             <span class="history-title">搜索历史</span>
-            <span class="history-clear" @click="clearHistory">清空</span>
+            <span class="history-clear" @mousedown.prevent="clearHistory">清空</span>
           </div>
           <ul class="history-list">
             <li 
               v-for="(item, index) in searchHistory" 
               :key="index"
               class="history-item"
-              @mousedown="handleHistoryClick(item)"
+              @mousedown.prevent="handleHistoryClick(item)"
             >
               <i class="iconfont icon-clock"></i>
               <span>{{ item }}</span>
@@ -219,8 +230,8 @@ onMounted(() => {
     position: absolute;
     top: 50%;
     transform: translateY(-50%);
-    width: 32px;
-    height: 32px;
+    width: 28px;
+    height: 28px;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -241,7 +252,7 @@ onMounted(() => {
     }
 
     i {
-      font-size: 14px;
+      font-size: 12px;
       color: #666;
     }
 
@@ -259,7 +270,7 @@ onMounted(() => {
     overflow-x: auto;
     overflow-y: hidden;
     scroll-behavior: smooth;
-    padding: 0 40px;
+    padding: 0 35px;
 
     &::-webkit-scrollbar {
       display: none;
@@ -277,16 +288,18 @@ onMounted(() => {
     min-width: max-content;
 
     li {
-      margin-right: 10px;
-      width: 100px;
+      margin-right: 5px;
       text-align: center;
       flex-shrink: 0;
+      width: auto;
+      padding: 0 8px;
 
       a {
-        font-size: 16px;
+        font-size: 14px;
         line-height: 32px;
         height: 32px;
         display: inline-block;
+        white-space: nowrap;
 
         &:hover {
           color: $xtxColor;

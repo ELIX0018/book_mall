@@ -2,23 +2,38 @@
 
 import { onMounted, ref } from 'vue'
 import {useRoute} from 'vue-router'
-import { getDetailAPI } from '@/apis/detail.js'
+import { getDetailAPI, getRelatedBooksAPI } from '@/apis/detail.js'
 import { useCartStore } from '@/stores/cartStore';
 import { useUserStore } from '@/stores/user';
 import router from '@/router';
+import GoodsItem from '@/views/home/components/GoodsItem.vue'
 
 const route = useRoute()
 const cartStore = useCartStore()
 const userStore = useUserStore()
 const detailInfo = ref({})
 const imageList = ref([])
+const relatedBooks = ref([])
 
 const getDetailInfo = async (id) => {
     const res = await getDetailAPI(id)
     detailInfo.value = res.result
     imageList.value.push(detailInfo.value.image)
     console.log(detailInfo.value)
+    
+    if (detailInfo.value.id) {
+      getRelatedBooks(detailInfo.value.id, detailInfo.value.type, detailInfo.value.press)
+    }
+}
 
+const getRelatedBooks = async (id, type, press) => {
+  try {
+    const res = await getRelatedBooksAPI(id, type, press)
+    relatedBooks.value = res.result || []
+  } catch (error) {
+    console.error('获取相关书籍失败:', error)
+    relatedBooks.value = []
+  }
 }
 
 onMounted(() => {
@@ -143,6 +158,24 @@ const addCart = () => {
             </div>
 
           </div>
+        </div>
+      </div>
+      
+      <!-- 相关书籍模块 -->
+      <div class="related-books-section" v-if="relatedBooks.length > 0">
+        <div class="related-books-header">
+          <h3 class="related-title">相关书籍</h3>
+          <div class="related-subtitle">为您推荐同分类或同出版社的其他书籍</div>
+        </div>
+        <div class="related-books-list">
+          <RouterLink 
+            v-for="book in relatedBooks" 
+            :key="book.id" 
+            :to="`/detail/${book.id}`"
+            class="related-book-item"
+          >
+            <GoodsItem :good="book"/>
+          </RouterLink>
         </div>
       </div>
     </div>
@@ -401,5 +434,62 @@ const addCart = () => {
 
 .my-counter{
   margin-top:20px;
+}
+
+.related-books-section {
+  margin-top: 30px;
+  background: #fff;
+  padding: 30px;
+  border-radius: 4px;
+
+  .related-books-header {
+    margin-bottom: 20px;
+    padding-bottom: 15px;
+    border-bottom: 2px solid $xtxColor;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+
+    .related-title {
+      font-size: 24px;
+      font-weight: normal;
+      color: #333;
+      position: relative;
+      padding-left: 12px;
+
+      &::before {
+        content: '';
+        position: absolute;
+        left: 0;
+        top: 50%;
+        transform: translateY(-50%);
+        width: 4px;
+        height: 24px;
+        background: $xtxColor;
+        border-radius: 2px;
+      }
+    }
+
+    .related-subtitle {
+      font-size: 14px;
+      color: #999;
+    }
+  }
+
+  .related-books-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    justify-content: flex-start;
+
+    .related-book-item {
+      text-decoration: none;
+      transition: all 0.3s;
+
+      &:hover {
+        transform: translateY(-5px);
+      }
+    }
+  }
 }
 </style>

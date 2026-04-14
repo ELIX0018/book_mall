@@ -195,3 +195,25 @@ Mock.mock("/home/search",'post', (options)=>{
 
 })
 
+//获取相关书籍
+Mock.mock(RegExp("/home/relatedBooks?" + ".*"),'get', (options)=>{
+  const id = Number(getParamsId(options,'id'))
+  const type = Number(getParamsId(options,'type'))
+  const press = decodeURIComponent(getParamsId(options,'press') || '')
+  
+  let relatedBooks = books.filter(book => 
+    book.id !== id && (book.type === type || book.press === press)
+  )
+  
+  const shuffled = relatedBooks.sort(() => Math.random() - 0.5)
+  
+  const result = shuffled.slice(0, 6)
+  
+  return {
+    "code": "200",
+    "msg": "ok",
+    "result": result
+  }
+
+})
+

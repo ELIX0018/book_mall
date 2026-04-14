@@ -13,3 +13,18 @@ export function getDetailAPI (id) {
   })
 }
 
+/**
+ *
+ * @returns 获取相关书籍
+ */
+export function getRelatedBooksAPI (id, type, press) {
+  return request({
+    url: '/home/relatedBooks',
+    params: {
+      id: id,
+      type: type,
+      press: press
+    }
+  })
+}
+

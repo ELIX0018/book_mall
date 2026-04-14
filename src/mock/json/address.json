@@ -1,0 +1,41 @@
+[
+    {
+        "id": "1757401343493935105",
+        "receiver": "王小五",
+        "contact": "15123456789",
+        "provinceCode": "210000",
+        "cityCode": "210200",
+        "countyCode": "210202",
+        "address": "北京市朝阳区人民法院",
+        "isDefault": 0,
+        "fullLocation": "辽宁省 大连市 中山区",
+        "postalCode": "111006",
+        "addressTags": "家"
+      },
+      {
+        "id": "1797821470911500290",
+        "receiver": "小莉",
+        "contact": "14312345678",
+        "provinceCode": "11",
+        "cityCode": "1101",
+        "countyCode": "110101",
+        "address": "辽宁省 大连市 ",
+        "isDefault": 1,
+        "fullLocation": "东城区",
+        "postalCode": "234643",
+        "addressTags": ""
+      },
+      {
+        "id": "1797822195754340354",
+        "receiver": "老徐",
+        "contact": "15320987653",
+        "provinceCode": "13",
+        "cityCode": "1302",
+        "countyCode": "130202",
+        "address": "都非常十三分",
+        "isDefault": 1,
+        "fullLocation": "路南区",
+        "postalCode": "312321",
+        "addressTags": ""
+      }
+]

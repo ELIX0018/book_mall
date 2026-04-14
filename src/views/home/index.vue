@@ -1,0 +1,19 @@
+<script setup >
+import HomeBanner from './components/HomeBanner.vue';
+import HomeHot from './components/HomeHot.vue'
+import HomeProduct from './components/HomeProduct.vue';
+
+</script>
+
+<template>
+    <div class="container">
+      <HomeBanner />
+    </div>
+
+   <HomeHot />
+   <HomeProduct />
+
+</template>
+<style scoped >
+
+</style>

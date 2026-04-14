@@ -94,14 +94,14 @@ const handleBlur = () => {
 const updateArrowVisibility = () => {
   if (!navContainerRef.value) return
   const container = navContainerRef.value
-  showLeftArrow.value = container.scrollLeft > 10
-  showRightArrow.value = container.scrollLeft < container.scrollWidth - container.clientWidth - 10
+  showLeftArrow.value = container.scrollLeft > 5
+  showRightArrow.value = container.scrollLeft < container.scrollWidth - container.clientWidth - 5
 }
 
 const scrollNav = (direction) => {
   if (!navContainerRef.value) return
   const container = navContainerRef.value
-  const scrollAmount = 200
+  const scrollAmount = 150
   if (direction === 'left') {
     container.scrollBy({ left: -scrollAmount, behavior: 'smooth' })
   } else {
@@ -128,6 +128,7 @@ onMounted(() => {
   setTimeout(checkScroll, 100)
   setTimeout(checkScroll, 300)
   setTimeout(checkScroll, 500)
+  setTimeout(checkScroll, 1000)
   
   window.addEventListener('resize', updateArrowVisibility)
 })
@@ -210,7 +211,7 @@ onMounted(() => {
   .container {
     display: flex;
     align-items: center;
-    min-width: 0;
+    width: 100%;
   }
 
   .logo {
@@ -232,7 +233,6 @@ onMounted(() => {
     position: relative;
     flex: 1;
     min-width: 0;
-    overflow: hidden;
   }
 
   .nav-arrow {
@@ -280,7 +280,6 @@ onMounted(() => {
     overflow-y: hidden;
     scroll-behavior: smooth;
     padding: 0 35px;
-    min-width: 0;
 
     &::-webkit-scrollbar {
       display: none;
@@ -295,7 +294,6 @@ onMounted(() => {
     padding-left: 10px;
     position: relative;
     z-index: 998;
-    min-width: max-content;
     width: max-content;
 
     li {
